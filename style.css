@@ -1,0 +1,497 @@
+/* Global */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 40px;
+  /* Margin all around */
+  background: #121212;
+  /* Dark background */
+  color: #e0e0e0;
+  /* Light text */
+  box-sizing: border-box;
+  overflow: hidden;
+  /* Prevent full page scrolling */
+}
+
+/* Layout wrapper */
+.resume {
+  display: flex;
+  /* max-width: 1200px; */
+  margin: 0 auto;
+  /* Center the layout */
+  gap: 30px;
+  /* Space between sidebar and content */
+  height: calc(100vh - 80px);
+  /* Fit viewport height minus padding */
+}
+
+/* Sidebar (fixed/static) */
+.sidebar {
+  position: fixed;
+  top: 40px;
+  left: 40px;
+  width: 280px;
+  height: calc(100vh - 80px);
+  /* Full height with padding offset */
+  background: #282727;
+  color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+  overflow-y: hidden;
+  /* Sidebar doesn’t scroll */
+}
+
+.sidebar h2 {
+  margin: 10px 0 5px;
+  font-size: 22px;
+}
+
+.sidebar .designation {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.sidebar p {
+  margin: 30px 0;
+  text-align: left;
+  font-size: 14px;
+}
+
+.sidebar a {
+  color: #dccc7a;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  text-decoration: underline;
+}
+
+/* Profile photo */
+.profile img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #dccc7a;
+  margin-bottom: 10px;
+}
+
+/* Main content (scrollable only here) */
+.content {
+  margin-left: 320px;
+  /* Leave space for sidebar */
+  flex: 1;
+  padding: 20px;
+  border-radius: 12px;
+  overflow-y: auto;
+  /* Scroll enabled */
+  height: calc(100vh - 80px);
+  /* Same height as sidebar */
+}
+
+/* Section cards */
+.content section {
+  margin-bottom: 25px;
+  padding: 20px;
+  background: #282727;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.content section:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+}
+
+.content h1 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #333;
+  padding-bottom: 6px;
+  color: #dccc7a;
+}
+
+/* .content p, */
+.content li {
+  margin: 5px 0;
+}
+
+/* Skill tags */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skills span {
+  background: #333;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid #555;
+  transition: all 0.2s ease;
+}
+
+.skills span:hover {
+  background: #1abc9c;
+  border-color: #1abc9c;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.about {
+  margin-bottom: 20px;
+}
+
+/* Education Section */
+.education {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.edu-item {
+  padding: 15px 20px;
+  background: #1e1e1e;
+  border-left: 4px solid #dccc7a;
+  /* Golden accent */
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edu-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+.edu-item h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+  color: #fff;
+}
+
+.edu-item .institute {
+  font-size: 14px;
+  color: #bbb;
+  margin: 0 0 8px;
+}
+
+.edu-item .year {
+  float: right;
+  font-weight: bold;
+  color: #1abc9c;
+  /* Teal accent */
+}
+
+.edu-item .details {
+  font-size: 13px;
+  color: #ccc;
+  margin: 0;
+}
+
+.edu-item .score {
+  font-size: 13px;
+  color: #dccc7a;
+  /* Golden highlight */
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* Experience Section */
+.experience {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.exp-item {
+  padding: 15px 20px;
+  background: #1e1e1e;
+  border-left: 4px solid #1abc9c;
+  /* Teal accent for work */
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exp-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+.exp-item h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+  color: #fff;
+}
+
+.exp-item .company {
+  font-size: 14px;
+  color: #bbb;
+  margin: 0 0 8px;
+}
+
+.exp-item .year {
+  float: right;
+  font-weight: bold;
+  color: #dccc7a;
+  /* Golden accent */
+}
+
+.exp-item .details {
+  font-size: 13px;
+  color: #ccc;
+  margin: 0;
+}
+
+/* Work points list */
+.work-points {
+  margin: 10px 0 0 15px;
+  padding: 0;
+  list-style-type: disc;
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.work-points li {
+  margin-bottom: 6px;
+}
+
+.work-points li::marker {
+  color: #1abc9c;
+  /* Teal bullets */
+}
+
+.experience-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Work Experience */
+.exp-item {
+  padding: 15px 20px;
+  background: #1e1e1e;
+  border-left: 4px solid #1abc9c;
+  /* Teal for jobs */
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exp-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+.exp-item h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+  color: #fff;
+}
+
+.exp-item .company {
+  font-size: 14px;
+  color: #bbb;
+  margin: 0 0 8px;
+}
+
+.exp-item .year {
+  float: right;
+  font-weight: bold;
+  color: #dccc7a;
+  /* Golden accent */
+}
+
+.work-points {
+  margin: 10px 0 0 15px;
+  padding: 0;
+  list-style-type: disc;
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.work-points li {
+  margin-bottom: 6px;
+}
+
+.work-points li::marker {
+  color: #1abc9c;
+  /* Teal bullets */
+}
+
+/* Project Items */
+.project-item {
+  padding: 15px 20px;
+  background: #1e1e1e;
+  border-left: 4px solid #ff9800;
+  /* Orange for projects */
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+.project-item h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+  color: #fff;
+}
+
+.project-desc {
+  font-size: 13px;
+  color: #ccc;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.project-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-skills span {
+  background: #333;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  border: 1px solid #555;
+  transition: all 0.2s ease;
+}
+
+.project-skills span:hover {
+  background: #ff9800;
+  border-color: #ff9800;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.experience-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Company / Work Experience */
+.company-item {
+  padding: 15px 20px;
+  background: #1e1e1e;
+  border-left: 4px solid #1abc9c;
+  /* Teal accent for company */
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.company-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+}
+
+.company-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.company-header h2 {
+  font-size: 18px;
+  margin: 0;
+  color: #fff;
+}
+
+.company-header .year {
+  font-size: 14px;
+  font-weight: bold;
+  color: #dccc7a;
+}
+
+.role {
+  font-size: 14px;
+  color: #ccc;
+  margin: 5px 0 10px;
+}
+
+.work-points {
+  margin: 0 0 15px 15px;
+  padding: 0;
+  list-style-type: disc;
+  color: #ccc;
+  font-size: 13px;
+}
+
+.work-points li {
+  margin-bottom: 6px;
+}
+
+.work-points li::marker {
+  color: #1abc9c;
+}
+
+/* Project Items */
+.project-item {
+  padding: 12px 18px;
+  background: #282727;
+  border-left: 4px solid #ff9800;
+  /* Orange for projects */
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.project-item h3,
+.project-item h2 {
+  font-size: 16px;
+  margin: 0 0 5px;
+  color: #fff;
+}
+
+.project-item .year {
+  font-size: 13px;
+  font-weight: bold;
+  color: #dccc7a;
+}
+
+.project-desc {
+  font-size: 13px;
+  color: #ccc;
+  margin: 5px 0 10px;
+  line-height: 1.5;
+}
+
+.project-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-skills span {
+  background: #333;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  border: 1px solid #555;
+  transition: all 0.2s ease;
+}
+
+.project-skills span:hover {
+  background: #ff9800;
+  border-color: #ff9800;
+  color: #fff;
+  transform: scale(1.05);
+}
